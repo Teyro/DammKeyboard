@@ -9,6 +9,8 @@ val versionName0 = versionAusTag ?: "26.11.27"
 val versionCode0 = versionName0.split(".").map { it.toInt() }.let { p -> p[0] * 1_000_000 + p[1] * 10_000 + p[2] * 100 + p.getOrElse(3) { 0 } }
 
 android {
+    // gemeinsame Teile aller Damm-Apps (ohne Compose: nur src-core)
+    sourceSets["main"].java.srcDir("../core/src-core")
     namespace = "de.oejendorferdamm.dammkeyboard"
     compileSdk = 34
 
