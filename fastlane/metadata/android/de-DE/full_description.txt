@@ -1,0 +1,17 @@
+Eigene, schlanke Bildschirmtastatur der Grundschule am Öjendorfer Damm – in der Optik der CTOUCH-Tastatur der interaktiven Tafeln.
+
+<b>Klein und schnell</b>
+Eine einzige gezeichnete Ansicht, keine Bibliotheken (Release-APK ≈ 35 KB), läuft ab Android 8 – auch auf alten Tafeln.
+
+<b>Datenschutz</b>
+Keine Internet-Berechtigung, keine Wortvorschläge, kein Lernen: Was getippt wird, wird weder gespeichert noch gesendet. Keine Tracker, keine proprietären Bibliotheken.
+
+<b>Für große Bildschirme</b>
+<ul>
+<li>Schwebend auf Boards und Tablets: Griffe links und rechts zum Verschieben, ▾ klappt ein, die App darunter wird nicht gestaucht</li>
+<li>Auf Handys unten wie gewohnt</li>
+<li>QWERTZ mit Ziffern-Hinweisen, ?123, weitere Zeichen, Zahlenblock für Zahl- und Telefonfelder, Emoji</li>
+<li>Lange drücken: Umlaute und ß, Akzente, Ziffern der oberen Reihe; Löschen wiederholt beim Halten</li>
+<li>Über die Leertaste wischen bewegt den Cursor; Großschreibung am Satzanfang; ⇧ zweimal = feststellen</li>
+<li>Keine Tastentöne; leichte Vibration abschaltbar</li>
+</ul>

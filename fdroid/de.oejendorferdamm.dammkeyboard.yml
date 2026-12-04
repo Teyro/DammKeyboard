@@ -1,0 +1,27 @@
+# Vorlage für den Merge Request bei https://gitlab.com/fdroid/fdroiddata (Datei metadata/de.oejendorferdamm.dammkeyboard.yml)
+Categories:
+  - Keyboard & IME
+License: GPL-3.0-or-later
+AuthorName: Teyro
+SourceCode: https://github.com/Teyro/DammKeyboard
+IssueTracker: https://github.com/Teyro/DammKeyboard/issues
+Changelog: https://github.com/Teyro/DammKeyboard/releases
+
+AutoName: DammKeyboard
+
+RepoType: git
+Repo: https://github.com/Teyro/DammKeyboard.git
+
+Builds:
+  - versionName: 26.11.30
+    versionCode: 26113000
+    commit: v26.11.30
+    subdir: app
+    submodules: true
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 26.11.30
+CurrentVersionCode: 26113000
