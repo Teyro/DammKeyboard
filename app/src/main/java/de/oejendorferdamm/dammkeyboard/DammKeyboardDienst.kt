@@ -70,12 +70,13 @@ class DammKeyboardDienst : InputMethodService(), TastaturAnsicht.Aktionen {
             InputType.TYPE_CLASS_NUMBER, InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_DATETIME -> Seite.ZIFFERNBLOCK
             else -> Seite.BUCHSTABEN
         }
-        tastatur.eingabeZeichen = when (ei.imeOptions and EditorInfo.IME_MASK_ACTION) {
+        tastatur.eingabeZeichen = when (aktionVon(ei)) {
             EditorInfo.IME_ACTION_SEARCH -> "🔍"
             EditorInfo.IME_ACTION_SEND -> "➤"
             EditorInfo.IME_ACTION_NEXT -> "→"
             EditorInfo.IME_ACTION_PREVIOUS -> "←"
-            else -> if (mehrzeilig(ei)) "⏎" else "✓"
+            null -> if (mehrzeilig(ei)) "⏎" else "✓"
+            else -> "✓"
         }
         tastatur.umschalt = Umschalt.AUS
         grossAmAnfang()
@@ -90,6 +91,11 @@ class DammKeyboardDienst : InputMethodService(), TastaturAnsicht.Aktionen {
         aus.visibleTopInsets = wurzel.height
         aus.touchableInsets = Insets.TOUCHABLE_INSETS_REGION
         aus.touchableRegion.set(tastatur.flaecheImFenster())
+    }
+
+    /** Was die Eingabetaste auslöst; null = neue Zeile. Anzeige und Wirkung fragen beide hier. */
+    private fun aktionVon(ei: EditorInfo): Int? = (ei.imeOptions and EditorInfo.IME_MASK_ACTION).takeUnless {
+        ei.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0 || it == EditorInfo.IME_ACTION_NONE || it == EditorInfo.IME_ACTION_UNSPECIFIED || mehrzeilig(ei)
     }
 
     private fun mehrzeilig(ei: EditorInfo) = ei.inputType and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT &&
@@ -119,12 +125,9 @@ class DammKeyboardDienst : InputMethodService(), TastaturAnsicht.Aktionen {
     }
 
     override fun eingabe() {
-        val ei = info
         val ic = currentInputConnection ?: return
-        val aktion = (ei?.imeOptions ?: 0) and EditorInfo.IME_MASK_ACTION
-        val keineAktion = ei == null || (ei.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0 || aktion == EditorInfo.IME_ACTION_NONE ||
-            aktion == EditorInfo.IME_ACTION_UNSPECIFIED || mehrzeilig(ei)
-        if (keineAktion) sendKeyChar('\n') else ic.performEditorAction(aktion)
+        val aktion = info?.let { aktionVon(it) }
+        if (aktion == null) sendKeyChar('\n') else ic.performEditorAction(aktion)
         grossAmAnfang()
     }
 

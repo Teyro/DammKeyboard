@@ -129,7 +129,7 @@ class TastaturAnsicht(context: Context, private val aktion: Aktionen) : View(con
 
     private fun tasteZeichnen(c: Canvas, pl: Platz, zeilenH: Float) {
         val k = pl.taste
-        val sonder = k.art in setOf(Art.LOESCHEN, Art.UMSCHALT, Art.ZAHLEN, Art.BUCHSTABEN, Art.SYMBOLE) || (k.art == Art.UMSCHALT)
+        val sonder = k.art in setOf(Art.LOESCHEN, Art.UMSCHALT, Art.ZAHLEN, Art.BUCHSTABEN, Art.SYMBOLE)
         val gedrueckt = pl === gedrueckt
         p.color = when {
             k.art == Art.EINGABE -> if (gedrueckt) 0xFF3563C9.toInt() else blau
